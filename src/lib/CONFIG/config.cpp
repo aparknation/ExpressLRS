@@ -739,6 +739,24 @@ TxConfig::SetPTREnableChannel(uint8_t ptrEnableChannel)
     }
 }
 
+/**
+ * @brief The initial fan threshold is the "Fan Initial Thresh" option from the hardware
+ *        configuration (misc_fan_thresh). Hardware config fields are -1 when they are not
+ *        defined, in that case 250mW is used like before the fan modes existed.
+ */
+static uint8_t
+defaultPowerFanThreshold()
+{
+#if defined(FAN_THRESHOLD)
+    const int threshold = FAN_THRESHOLD;
+    if (threshold >= 0 && threshold <= FAN_THRESHOLD_NEVER)
+    {
+        return static_cast<uint8_t>(threshold);
+    }
+#endif
+    return PWR_250mW;
+}
+
 void
 TxConfig::SetDefaults(bool commit)
 {
@@ -746,7 +764,7 @@ TxConfig::SetDefaults(bool commit)
     memset(&m_config, 0, sizeof(m_config));
 
     m_config.version = TX_CONFIG_VERSION | TX_CONFIG_MAGIC;
-    m_config.powerFanThreshold = PWR_250mW;
+    m_config.powerFanThreshold = defaultPowerFanThreshold();
     m_modified = ALL_CHANGED;
 
     // Set defaults for button 1

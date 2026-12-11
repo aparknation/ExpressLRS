@@ -19,6 +19,12 @@
 #define TX_CONFIG_VERSION   8U
 #define RX_CONFIG_VERSION   11U
 
+// The Fan Thresh option: PWR_10mW..PWR_2000mW turn the fan on at that power level, the values
+// above them are not power levels and select a special way of controlling the fan, so they must
+// be handled before comparing the threshold to a power level.
+#define FAN_THRESHOLD_PWM       8   // fan always on, speed follows the current power level
+#define FAN_THRESHOLD_NEVER     9   // fan never runs
+
 class BindphraseConfigurable
 {
 public:

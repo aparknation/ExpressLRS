@@ -129,7 +129,7 @@ static selectionParameter luaDynamicPower = {
 static selectionParameter luaFanThreshold = {
     {"Fan Thresh", CRSF_TEXT_SELECTION},
     0, // value
-    "10mW;25mW;50mW;100mW;250mW;500mW;1000mW;2000mW;Never",
+    "10mW;25mW;50mW;100mW;250mW;500mW;1000mW;2000mW;PWM;Never",
     STR_EMPTYSPACE // units embedded so it won't display "NevermW"
 };
 

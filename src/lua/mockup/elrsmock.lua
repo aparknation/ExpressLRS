@@ -6,7 +6,7 @@ return {
   {name='TX Power', id=4, type=11},
     {name='Max Power', id=5, type=9, parent=4, values={'10','25','50'}, value=2, unit='mW'},
     {name='Dynamic', id=6, type=9, parent=4, values={'Off','On','AUX9'}, value=1, unit=''},
-    {name='Fan Thresh', id=7, type=9, parent=4, values={'10mW','25mW','50mW', '250mW'}, value=3, unit=''},
+    {name='Fan Thresh', id=7, type=9, parent=4, values={'10mW','25mW','50mW','100mW','250mW','500mW','1000mW','2000mW','PWM','Never'}, value=3, unit=''},
   {name='VTX Administrator', id=8, type=11},
     {name='Band', id=9, type=9, parent=8, values={'Off', 'A', 'B', 'F', 'R', 'L'}, value=0, unit=''},
     {name='Channel', id=10, type=0, parent=8, value=1, step=1, min=1, max=8, unit=''},

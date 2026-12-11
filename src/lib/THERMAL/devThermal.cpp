@@ -106,6 +106,10 @@ static void setFanSpeed()
  * For PWM fans:
  *  all of the above applies, but rather than just turning the fan on, the speed of the fan
  *  is set according to the power output level.
+ *
+ * A threshold at or above FAN_THRESHOLD_PWM selects a different way of controlling the fan:
+ *  - FAN_THRESHOLD_PWM:   the fan is always on, only the PWM output sets the speed (by power level)
+ *  - FAN_THRESHOLD_NEVER: the fan is always off
  */
 static void timeoutFan()
 {
@@ -114,7 +118,20 @@ static void timeoutFan()
 #if defined(TARGET_RX)
     bool fanShouldBeOn = true;
 #else
-    bool fanShouldBeOn = POWERMGNT::currPower() >= (PowerLevels_e)config.GetPowerFanThreshold();
+    const uint8_t fanThreshold = config.GetPowerFanThreshold();
+    bool fanShouldBeOn;
+    switch (fanThreshold)
+    {
+        case FAN_THRESHOLD_PWM:
+            fanShouldBeOn = true;
+            break;
+        case FAN_THRESHOLD_NEVER:
+            fanShouldBeOn = false;
+            break;
+        default:
+            fanShouldBeOn = POWERMGNT::currPower() >= (PowerLevels_e)fanThreshold;
+            break;
+    }
 #endif
     if (fanIsOn)
     {

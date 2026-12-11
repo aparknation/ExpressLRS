@@ -34,6 +34,11 @@
 
 -DLOCK_ON_FIRST_CONNECTION
 
+# The "Fan Thresh" option selects the power level at which the fan turns on (10mW, 25mW, 50mW,
+# 100mW, 250mW, 500mW, 1000mW or 2000mW), or one of the special modes: PWM (always on, speed
+# follows the power level) and Never (fan always off).
+# The initial value comes from the "Fan Initial Thresh" option of the hardware configuration.
+
 # For TX devices with fans, FAN_MIN_RUNTIME keeps the fan running even after the power level has
 # dropped below the configured Fan Threshold. This prevents the fan from turning on and off every
 # few seconds if the power level is constantly changing.
